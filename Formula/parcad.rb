@@ -22,15 +22,15 @@ class Parcad < Formula
   on_macos do
     depends_on arch: :arm64
     if Hardware::CPU.arm?
-      url "https://github.com/ierehon1905/parcad/releases/download/v0.0.58/parcad-cli-aarch64-apple-darwin.tar.gz"
-      sha256 "58582b5e38b01033c9bbbe7a582e2460f6fa339ba5c7106b5c552490e02b203a"
+      url "https://github.com/ierehon1905/parcad/releases/download/v0.0.59/parcad-cli-aarch64-apple-darwin.tar.gz"
+      sha256 "217691f94c99d2771377fccf3676834bdfa64e6df8e7080318c75356043a3d64"
     end
   end
   on_linux do
     depends_on arch: :x86_64
     if Hardware::CPU.intel?
-      url "https://github.com/ierehon1905/parcad/releases/download/v0.0.58/parcad-cli-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "1fd43638c74a616429d9b477762f019bf9cbca899a496d6aeaa616a61db31922"
+      url "https://github.com/ierehon1905/parcad/releases/download/v0.0.59/parcad-cli-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "176cb890e98637ca460ecece8d57db904f8a16c68563e5f94355f999b408cf09"
     end
   end
 
