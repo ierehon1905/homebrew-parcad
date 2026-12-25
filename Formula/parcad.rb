@@ -7,7 +7,7 @@
 # path at all.
 #
 # The archives are the ones .github/workflows/release.yml stages: `parcad`, its
-# B-rep worker, the seed parts and the licence texts. Nothing here is built from
+# B-rep worker, its photo renderers, the seed parts and the licence texts. Nothing here is built from
 # source — a cold OpenCASCADE compile is not something to ask of an install.
 class Parcad < Formula
   desc "Parametric CAD you write as code, with an MCP server for agents"
@@ -22,22 +22,22 @@ class Parcad < Formula
   on_macos do
     depends_on arch: :arm64
     if Hardware::CPU.arm?
-      url "https://github.com/ierehon1905/parcad/releases/download/v0.0.77/parcad-cli-aarch64-apple-darwin.tar.gz"
-      sha256 "b5cf4eaa20d28a485cc16bfd277c7f818c984799a987eeec7825ff2e6aa19c50"
+      url "https://github.com/ierehon1905/parcad/releases/download/v0.0.78/parcad-cli-aarch64-apple-darwin.tar.gz"
+      sha256 "b0fbc84ec64364361132cabe5b714ffbc777f365e072ba02fcf01fc33c27ee14"
     end
   end
   on_linux do
     depends_on arch: :x86_64
     if Hardware::CPU.intel?
-      url "https://github.com/ierehon1905/parcad/releases/download/v0.0.77/parcad-cli-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "b2af338c62605a65a903cbde0f45b5f84800408198fdc3cd191c2dfb02b5b8a0"
+      url "https://github.com/ierehon1905/parcad/releases/download/v0.0.78/parcad-cli-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "ea4d5b67597b7c2b3a61064275b990f9acde001164f7c170014219a0c71b5667"
     end
   end
 
   def install
-    # Both binaries in libexec: the host finds its worker beside itself, and
-    # the env script below names it explicitly as well.
-    libexec.install "parcad", "parcad-occt-worker"
+    # All in libexec: the host finds its worker and its photo renderers beside
+    # itself, and the env script below names the worker explicitly as well.
+    libexec.install "parcad", "parcad-occt-worker", "parcad-photo", "parcad-photo-gpu", "ospray"
     pkgshare.install "examples"
     doc.install Dir["licenses/*"]
     (bin/"parcad").write_env_script libexec/"parcad",
